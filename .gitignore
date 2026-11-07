@@ -1,0 +1,9 @@
+﻿.clasp.json
+.clasprc.json
+.vscode/
+node_modules/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
