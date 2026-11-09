@@ -1,0 +1,6 @@
+﻿"SettingID","SettingKey","SettingValue","Description","UpdatedAt"
+"8098d584-f0be-4453-a99f-0b5259666378","SYSTEM_NAME","SmartTaxi","Application name","10/31/2026"
+"af7026dc-3cd6-472d-b887-9345c0bdeed3","SYSTEM_LANGUAGE","fa","Default language","10/31/2026"
+"10f1814c-02c9-4732-a946-b18df77e59ba","SYSTEM_DIRECTION","rtl","Interface direction","10/31/2026"
+"1343e978-d9ef-4a32-ae4b-ef8a0aecae9b","CURRENCY","IRR","Currency code; configure the actual unit before transactions","10/31/2026"
+"20d83e20-fefe-4545-9ad4-6b3789229bdb","DEFAULT_TIMEZONE","Asia/Tehran","System timezone","10/31/2026"

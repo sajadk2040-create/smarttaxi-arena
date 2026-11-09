@@ -1,0 +1,2 @@
+﻿"SessionID","UserID","TokenHash","CreatedAt","ExpiresAt","LastActivityAt","Status","RevokedAt"
+"191a3c75-ca51-4f28-ae20-a975b871ed44","TEST_USER_001","TEST_ONLY","10/31/2026 15:06:38","10/31/2026 15:36:38","10/31/2026 15:06:38","REVOKED","10/31/2026"

@@ -1,0 +1,2 @@
+﻿"OfferID","TripID","DriverID","VehicleID","RegionID","OfferStatus","OfferedAt","ExpiresAt","RespondedAt","ResponseNote","CreatedBy"
+"0c5f33b0-4a53-42e7-a59d-28fa51b3166b","6cfa5112-a1d2-465e-bbbf-c5256da2bbe3","4bd260d3-a274-4c6b-8cd1-ccfff345f0dc","694961a7-ff86-4d9b-a3e9-0e79c389c161","TEST_REGION_001","ACCEPTED","10/31/2026 23:17:39","10/31/2026 23:19:39","10/31/2026","راننده سفر را پذیرفت.","TEST_PERMISSION_USER_001"

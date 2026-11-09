@@ -1,0 +1,7 @@
+﻿"RoleID","RoleCode","RoleName","Description","Status"
+"0908abf9-a7d3-4919-b619-a309b7328505","SUPER_ADMIN","مدیر کل","دسترسی کامل سامانه","ACTIVE"
+"8e6a743e-9459-4f51-bca8-2a3bc06272ad","REGION_MANAGER","مدیر منطقه","مدیریت مناطق مجاز","ACTIVE"
+"d2250be9-31d5-4b0d-91a0-08e54c5bb792","FINANCE_MANAGER","مدیر مالی","مدیریت امور مالی مجاز","ACTIVE"
+"b3e6fad6-246b-4b26-a92c-a03deece487e","SUPPORT","پشتیبان","رسیدگی به درخواست‌های پشتیبانی","ACTIVE"
+"d5facb90-d04a-4a0d-8991-0089a7b83451","DRIVER","راننده","دسترسی به پنل راننده","ACTIVE"
+"c3693afc-12b7-4ad7-866a-6a1bc2bd9911","PASSENGER","مسافر","دسترسی به پنل مسافر","ACTIVE"

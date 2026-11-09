@@ -1,0 +1,2 @@
+﻿"VehicleID","DriverID","VehicleTypeID","Brand","Model","Year","PlateNumber","Color","Status","IsVerified","VerifiedBy","VerifiedAt","CreatedAt","UpdatedAt"
+"694961a7-ff86-4d9b-a3e9-0e79c389c161","4bd260d3-a274-4c6b-8cd1-ccfff345f0dc","1a275f2c-5df6-4594-a61a-0ea8a7a41735","پژو","۲۰۶","1402","TEST-123","سفید","APPROVED","TRUE","TEST_PERMISSION_USER_001","10/31/2026","10/31/2026 15:53:48","10/31/2026 15:55:40"

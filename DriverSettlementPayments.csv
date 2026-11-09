@@ -1,0 +1,2 @@
+﻿"SettlementPaymentID","DriverID","RegionID","SettlementType","AmountRial","PaymentMethod","ReferenceNumber","ReceiptURL","PaymentDate","ConfirmedBy","Status","CreatedAt","CreatedBy","StatementID"
+"c09e70b6-4a15-45a0-b5bc-322849f902d7","TEST_SETTLEMENT_DRIVER_001","TEST_REGION_001","DRIVER_PAYOUT","200000","BANK_TRANSFER","TEST_BANK_REF_20261031_001","","10/31/2026 22:55:06","TEST_PERMISSION_USER_001","CONFIRMED","10/31/2026 22:55:06","TEST_PERMISSION_USER_001","6a6a9ce5-407f-4e82-bf34-9571f05c3546"

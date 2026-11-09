@@ -1,0 +1,3 @@
+﻿"DriverID","UserID","NationalCode","BirthDate","Address","EmergencyContact","EmergencyPhone","LicenseNumber","LicenseExpiryDate","ProfileStatus","CreatedAt","UpdatedAt"
+"4bd260d3-a274-4c6b-8cd1-ccfff345f0dc","TEST_DRIVER_USER_001","1234567890","","آدرس آزمایشی","شخص تماس آزمایشی","9120000000","TEST-LICENSE-001","","ACTIVE","10/31/2026 15:23:33","10/31/2026 15:50:43"
+"4b5687f9-af33-4395-93e6-a81ab5ae8cd9","TEST_SHIFT_DRIVER_001","","","","","","","","ACTIVE","10/31/2026 16:11:26","10/31/2026 16:11:26"

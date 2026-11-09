@@ -1,0 +1,2 @@
+﻿"PaymentID","ApprovalID","DriverID","RegionID","WorkDate","ApprovedMinutes","HourlyBaseRateRial","OvertimeMultiplier","AmountRial","PolicyID","PolicyVersion","CalculationStatus","CalculatedBy","CalculatedAt"
+"b0d96b56-9836-4058-be88-99833a7d3654","0b8dbb62-8534-44bd-88d6-b4c5e66cab8c","4bd260d3-a274-4c6b-8cd1-ccfff345f0dc","TEST_REGION_001","11/4/2026 12:00:00","90","1000000","1.4","2100000","7e6137e3-ecdc-4b58-97fb-ead977e647f2","1","CALCULATED","TEST_PERMISSION_USER_001","10/31/2026 16:48:08"

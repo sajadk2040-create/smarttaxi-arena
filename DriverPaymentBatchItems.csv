@@ -1,0 +1,2 @@
+﻿"BatchItemID","BatchID","ReportID","DriverID","RegionID","Year","Month","ApprovedAmountRial","PaidAmountRial","RemainingAmountRial","ItemStatus","CreatedAt","UpdatedAt"
+"78ed0b44-266f-4a9d-b1fe-2764697f1d19","a5c9f297-2ddc-4238-abb0-449d8aff348d","TEST_PAYMENT_REPORT_202612_001","TEST_PAYMENT_DRIVER_202612_001","TEST_REGION_001","2026","12","2100000","2100000","0","PAID","10/31/2026","10/31/2026"

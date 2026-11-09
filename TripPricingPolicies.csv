@@ -1,0 +1,2 @@
+﻿"PolicyID","RegionID","PolicyName","Version","BaseFareRial","PricePerKmRial","PricePerMinuteRial","MinimumFareRial","StopFeeRial","VehicleMultipliersJSON","DiscountEnabled","RoundingUnitRial","EffectiveFrom","EffectiveTo","Status","CreatedBy","CreatedAt","UpdatedAt"
+"TEST_PRICING_POLICY_001","TEST_REGION_001","سیاست آزمایشی قیمت‌گذاری","1","50000","12000","3000","120000","20000","{}","TRUE","1000","10/31/2026","","ACTIVE","SYSTEM_TEST","10/31/2026 23:22:54","10/31/2026 23:22:54"

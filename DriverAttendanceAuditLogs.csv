@@ -1,0 +1,2 @@
+﻿"AuditID","DriverID","WorkDate","Action","OldValues","NewValues","Reason","ChangedBy","CreatedAt","Source","RelatedExceptionID"
+"8955aed1-3a3f-4495-8b8c-bf1bd03c54a0","TEST_CORRECTION_DRIVER_001","11/5/2026 3:30:00","ATTENDANCE_CORRECTION","{""AttendanceStatus"":""ABSENT"",""TotalMinutes"":0}","{""AttendanceStatus"":""PRESENT"",""TotalMinutes"":120}","آزمایش اصلاح حضور و غیاب","TEST_PERMISSION_USER_001","10/31/2026 16:31:02","MANUAL",""

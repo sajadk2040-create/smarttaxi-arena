@@ -1,0 +1,6 @@
+﻿"UserID","FullName","Mobile","Email","PasswordHash","Status","CreatedAt","UpdatedAt","LastLogin","PasswordSalt","PasswordIterations","PasswordAlgorithm"
+"TEST_PERMISSION_USER_001","کاربر آزمایشی مجوزها","","","","TEST","10/31/2026 15:09:55","10/31/2026 15:09:55","","","",""
+"TEST_REGION_MANAGER_001","مدیر منطقه آزمایشی","","","","TEST","10/31/2026 15:19:36","10/31/2026 15:19:36","","","",""
+"TEST_DRIVER_USER_001","راننده آزمایشی","","","","ACTIVE","10/31/2026 15:23:32","10/31/2026 15:23:32","","","",""
+"TEST_SHIFT_DRIVER_001","راننده آزمایشی شیفت","TEST-SHIFT-001","","","ACTIVE","10/31/2026 16:11:25","10/31/2026 16:11:25","","","",""
+"TEST_PASSENGER_6fd71315-d299-40e2-a62d-ceb23b7fd136","مسافر آزمایشی","","","","ACTIVE","10/31/2026 23:05:52","10/31/2026 23:05:52","","","",""

@@ -1,0 +1,2 @@
+﻿"ApprovalID","DriverID","RegionID","WorkDate","CalculatedMinutes","ApprovedMinutes","ApprovalStatus","ApprovedBy","ApprovalNote","PolicyID","PolicyVersion","CreatedAt","UpdatedAt"
+"0b8dbb62-8534-44bd-88d6-b4c5e66cab8c","4bd260d3-a274-4c6b-8cd1-ccfff345f0dc","TEST_REGION_001","11/4/2026 12:00:00","150","90","APPROVED","TEST_PERMISSION_USER_001","تأیید آزمایشی ۹۰ دقیقه","7e6137e3-ecdc-4b58-97fb-ead977e647f2","1","10/31/2026 16:46:13","10/31/2026 16:46:15"
