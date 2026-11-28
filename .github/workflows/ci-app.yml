@@ -1,0 +1,38 @@
+name: ci-app
+
+on:
+  push:
+    paths: ['app/**', '.github/workflows/ci-app.yml']
+  pull_request:
+    paths: ['app/**']
+  workflow_dispatch:
+
+jobs:
+  api:
+    runs-on: [self-hosted, linux, x64, light]
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: app/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: npm test
+      - run: npm run build
+
+  web:
+    runs-on: [self-hosted, linux, x64, light]
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: app/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: npm run build
