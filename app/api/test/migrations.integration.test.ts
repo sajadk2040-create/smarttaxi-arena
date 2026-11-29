@@ -30,7 +30,7 @@ describe.skipIf(!url)('migrations (integration)', () => {
           `SELECT count(*) AS n FROM role_permissions rp JOIN roles r ON r.id = rp.role_id WHERE r.code = '${code}'`,
         );
       expect(await perRole('SUPER_ADMIN')).toBe(25);
-      expect(await perRole('REGION_MANAGER')).toBe(11);
+      expect(await perRole('REGION_MANAGER')).toBe(12);
       expect(await perRole('FINANCE_MANAGER')).toBe(5);
       expect(await perRole('DRIVER')).toBe(2);
 

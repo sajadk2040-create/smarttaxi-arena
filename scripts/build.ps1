@@ -13,7 +13,7 @@ if (-not (Test-Path "$app\.env")) { Copy-Item "$app\.env.example" "$app\.env" }
 
 Push-Location "$app\api"
 Step 'api: install' {
-  npm install fastify pg '@fastify/cookie' zod
+  npm install fastify pg '@fastify/cookie' fastify-plugin zod
   if ($LASTEXITCODE -eq 0) { npm install -D typescript tsx vitest '@types/node' '@types/pg' }
 }
 Step 'api: test' { npm test }

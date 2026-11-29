@@ -3,6 +3,7 @@ export type Me = {
   user: User;
   roles: { code: string; scopeType: string; scopeId: string | null }[];
   permissions: string[];
+  globalPermissions: string[];
 };
 export type UserRow = {
   id: string;
@@ -12,6 +13,14 @@ export type UserRow = {
   createdAt: string;
   lastLoginAt: string | null;
   roles: string[];
+};
+export type Region = {
+  id: string;
+  code: string;
+  name: string;
+  description: string | null;
+  color: string;
+  status: string;
 };
 export type ApiResult<T> = { ok: boolean; status: number; data: T | null; message?: string };
 
@@ -42,3 +51,6 @@ export const register = (fullName: string, mobile: string, password: string) =>
   post('/auth/register', { fullName, mobile, password });
 export const logout = () => call<null>('/auth/logout', { method: 'POST', body: '{}' });
 export const listUsers = () => call<{ total: number; items: UserRow[] }>('/admin/users');
+export const listRegions = () => call<{ items: Region[] }>('/regions');
+export const createRegion = (body: { code: string; name: string; description?: string; color?: string }) =>
+  call<Region>('/regions', { method: 'POST', body: JSON.stringify(body) });

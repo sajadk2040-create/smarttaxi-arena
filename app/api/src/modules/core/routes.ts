@@ -1,8 +1,7 @@
-import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify';
-import cookie from '@fastify/cookie';
+import type { FastifyPluginAsync, FastifyReply } from 'fastify';
 import type { Pool } from 'pg';
 import { z } from 'zod';
-import { allPermissions, can, type Grant } from './authz.js';
+import { allPermissions, globalPermissions } from './authz.js';
 import {
   MAX_FAILS_PER_IP,
   MAX_FAILS_PER_MOBILE,
@@ -12,24 +11,14 @@ import {
   createSession,
   createUser,
   findUserByMobile,
-  loadSession,
   recentFailures,
   recordAttempt,
   revokeSession,
   type SessionUser,
 } from './auth.js';
+import { COOKIE } from './authPlugin.js';
 import { normalizeMobile } from './mobile.js';
 import { hashPassword, verifyPassword } from './password.js';
-
-export type AuthContext = { user: SessionUser; grants: Grant[]; token: string };
-
-declare module 'fastify' {
-  interface FastifyRequest {
-    auth: AuthContext | null;
-  }
-}
-
-const COOKIE = 'st_session';
 
 const registerSchema = z.object({
   fullName: z.string().trim().min(2).max(100),
@@ -51,9 +40,6 @@ let dummyHash: Promise<string> | undefined;
 const getDummyHash = () => (dummyHash ??= hashPassword('dummy-password-for-timing'));
 
 export const coreRoutes: FastifyPluginAsync<{ pool: Pool }> = async (app, { pool }) => {
-  await app.register(cookie);
-  app.decorateRequest('auth', null);
-
   const secure = process.env.COOKIE_SECURE === 'true';
   const setSessionCookie = (reply: FastifyReply, token: string) =>
     reply.setCookie(COOKIE, token, {
@@ -63,29 +49,6 @@ export const coreRoutes: FastifyPluginAsync<{ pool: Pool }> = async (app, { pool
       secure,
       maxAge: SESSION_DAYS * 86_400,
     });
-
-  const tokenFrom = (req: FastifyRequest): string | undefined => {
-    const h = req.headers.authorization;
-    if (h?.startsWith('Bearer ')) return h.slice(7);
-    return req.cookies?.[COOKIE];
-  };
-
-  const authenticate = async (req: FastifyRequest, reply: FastifyReply) => {
-    const token = tokenFrom(req);
-    const session = token ? await loadSession(pool, token) : null;
-    if (!session || !token) {
-      return reply.code(401).send({ error: 'unauthorized', message: 'ابتدا وارد شوید' });
-    }
-    req.auth = { ...session, token };
-  };
-
-  const requirePerm = (code: string) => async (req: FastifyRequest, reply: FastifyReply) => {
-    await authenticate(req, reply);
-    if (reply.sent) return reply;
-    if (!can(req.auth!.grants, code)) {
-      return reply.code(403).send({ error: 'forbidden', message: 'دسترسی لازم را ندارید' });
-    }
-  };
 
   app.post('/auth/register', async (req, reply) => {
     const parsed = registerSchema.safeParse(req.body);
@@ -144,23 +107,25 @@ export const coreRoutes: FastifyPluginAsync<{ pool: Pool }> = async (app, { pool
     return reply.send({ user: publicUser, token });
   });
 
-  app.post('/auth/logout', { preHandler: authenticate }, async (req, reply) => {
+  app.post('/auth/logout', { preHandler: app.authenticate }, async (req, reply) => {
     await revokeSession(pool, req.auth!.token);
     await audit(pool, { userId: req.auth!.user.id, action: 'auth.logout', module: 'core' });
     reply.clearCookie(COOKIE, { path: '/' });
     return reply.code(204).send();
   });
 
-  app.get('/auth/me', { preHandler: authenticate }, async (req) => {
+  app.get('/auth/me', { preHandler: app.authenticate }, async (req) => {
     const { user, grants } = req.auth!;
     return {
       user,
       roles: grants.map((g) => ({ code: g.roleCode, scopeType: g.scopeType, scopeId: g.scopeId })),
       permissions: allPermissions(grants),
+      globalPermissions: globalPermissions(grants),
     };
   });
 
-  app.get('/admin/users', { preHandler: requirePerm('users.view') }, async (req, reply) => {
+  // Listing all users is a GLOBAL capability: a region-scoped users.view does not unlock it.
+  app.get('/admin/users', { preHandler: app.requirePerm('users.view', { global: true }) }, async (req, reply) => {
     const q = listSchema.safeParse(req.query);
     if (!q.success) return reply.code(400).send(invalid);
     const total = Number((await pool.query('SELECT count(*) AS n FROM users')).rows[0].n);

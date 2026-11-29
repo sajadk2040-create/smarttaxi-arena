@@ -17,5 +17,13 @@
 - Create the first admin: `scripts\create-admin.ps1`.
 - Set COOKIE_SECURE=true when serving over HTTPS.
 
+## Regions (s004)
+- Tables: regions, region_boundaries (PostGIS MultiPolygon, SRID 4326). The database rejects invalid geometry
+  and two ACTIVE boundaries of one region with overlapping effective periods.
+- Boundary lifecycle: DRAFT -> publish (closes the previously open ACTIVE one at the new start) -> ARCHIVED.
+- Region managers = role REGION_MANAGER granted in REGION scope (POST /regions/:id/managers).
+- GET /regions/resolve?lat=&lng= returns the active regions covering a point (used later for dispatch and driver zones).
+- Listing all users needs a GLOBAL users.view; a region-scoped grant does not unlock it.
+
 Run everything: `scripts\update.ps1` (install zip, test, build, docker up, health check, DB integration tests).
 Legacy Apps Script code at the repo root is the reference for business logic.

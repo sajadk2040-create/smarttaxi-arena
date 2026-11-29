@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { logout, type Me } from './api';
 import { roleName } from './roles';
+import RegionsPanel from './RegionsPanel';
 import UsersTable from './UsersTable';
 
 type Health = 'loading' | 'ok' | 'degraded' | 'down';
-type Tab = 'home' | 'users';
+type Tab = 'home' | 'users' | 'regions';
 
 const modules = [
   { id: 'M0', name: 'هسته و دسترسی' },
@@ -54,9 +55,12 @@ function useHealth(): Health {
 export default function Dashboard({ me, onLoggedOut }: { me: Me; onLoggedOut: () => void }) {
   const health = useHealth();
   const [tab, setTab] = useState<Tab>('home');
-  const canUsers = me.permissions.includes('users.view');
+  const canUsers = me.globalPermissions.includes('users.view');
+  const canRegions = me.permissions.includes('regions.view');
+  const canCreateRegion = me.globalPermissions.includes('regions.create');
 
   const nav: { id: Tab; label: string }[] = [{ id: 'home', label: 'خانه' }];
+  if (canRegions) nav.push({ id: 'regions', label: 'مناطق' });
   if (canUsers) nav.push({ id: 'users', label: 'کاربران' });
 
   async function doLogout() {
@@ -112,13 +116,14 @@ export default function Dashboard({ me, onLoggedOut }: { me: Me; onLoggedOut: ()
                   <span>
                     {m.id} {m.name}
                   </span>
-                  <span className="text-sm text-ink/60">{m.id === 'M0' ? 'در حال ساخت' : 'برنامه‌ریزی‌شده'}</span>
+                  <span className="text-sm text-ink/60">{m.id === 'M0' || m.id === 'M2' ? 'در حال ساخت' : 'برنامه‌ریزی‌شده'}</span>
                 </li>
               ))}
             </ul>
           </>
         )}
 
+        {tab === 'regions' && canRegions && <RegionsPanel canCreate={canCreateRegion} />}
         {tab === 'users' && canUsers && <UsersTable />}
       </main>
 

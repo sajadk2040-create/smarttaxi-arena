@@ -23,6 +23,31 @@ export function can(grants: Grant[], code: string, scope?: Scope): boolean {
   );
 }
 
+/** True only when a GLOBAL grant carries the permission (scoped grants do not count). */
+export function canGlobal(grants: Grant[], code: string): boolean {
+  return grants.some((g) => g.scopeType === 'GLOBAL' && g.permissions.includes(code));
+}
+
 export function allPermissions(grants: Grant[]): string[] {
   return [...new Set(grants.flatMap((g) => g.permissions))].sort();
+}
+
+export function globalPermissions(grants: Grant[]): string[] {
+  return [...new Set(grants.filter((g) => g.scopeType === 'GLOBAL').flatMap((g) => g.permissions))].sort();
+}
+
+/** 'ALL' for a GLOBAL grant, otherwise the ids of the scopes of that type where the permission is held. */
+export function allowedScopeIds(
+  grants: Grant[],
+  code: string,
+  type: Exclude<ScopeType, 'GLOBAL'>,
+): 'ALL' | string[] {
+  if (canGlobal(grants, code)) return 'ALL';
+  return [
+    ...new Set(
+      grants
+        .filter((g) => g.scopeType === type && g.scopeId !== null && g.permissions.includes(code))
+        .map((g) => g.scopeId as string),
+    ),
+  ];
 }
