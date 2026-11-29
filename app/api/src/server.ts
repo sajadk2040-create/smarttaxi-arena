@@ -2,7 +2,7 @@ import { buildApp } from './app.js';
 import { checkDb, pool } from './db.js';
 import { runMigrations } from './migrate.js';
 
-const app = buildApp({ checkDb }, true);
+const app = buildApp({ checkDb, pool }, true);
 const port = Number(process.env.PORT ?? 3000);
 
 try {
