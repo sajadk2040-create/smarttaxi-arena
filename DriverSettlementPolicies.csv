@@ -1,3 +1,0 @@
-﻿"PolicyID","RegionID","PolicyName","CommissionRateBps","EffectiveFrom","EffectiveTo","Version","Status","CreatedBy","CreatedAt","UpdatedAt"
-"2f507b1e-92fc-4022-8361-e15d22fc04e2","TEST_REGION_001","سیاست آزمایشی کمیسیون ۱۵ درصد","1500","11/1/2026","10/31/2026","1","ACTIVE","TEST_PERMISSION_USER_001","10/31/2026 22:29:56","10/31/2026 22:33:16"
-"02779a92-aeef-42be-be57-dbd0a90c19b0","TEST_REGION_001","سیاست آزمایشی کمیسیون ۱۵ درصد - تست فوری","1500","10/30/2026","","1","ACTIVE","TEST_PERMISSION_USER_001","10/31/2026 22:32:19","10/31/2026 22:33:16"

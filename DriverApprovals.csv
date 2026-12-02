@@ -1,6 +1,0 @@
-﻿"ApprovalID","DriverID","ApprovalType","Decision","ReviewedBy","ReviewNote","CreatedAt"
-"caab91f4-6cbb-4812-9c7a-16d59d23898e","4bd260d3-a274-4c6b-8cd1-ccfff345f0dc","DOCUMENT_DRIVING_LICENSE","APPROVED","TEST_PERMISSION_USER_001","تأیید آزمایشی گواهینامه","10/31/2026 15:28:49"
-"5c8f6b29-4450-43f3-968c-e018a4746201","4bd260d3-a274-4c6b-8cd1-ccfff345f0dc","DOCUMENT_NATIONAL_ID","APPROVED","TEST_PERMISSION_USER_001","تأیید آزمایشی","10/31/2026 15:50:35"
-"eea2723f-3d1f-48be-8ea6-2d1ba4667cd3","4bd260d3-a274-4c6b-8cd1-ccfff345f0dc","DOCUMENT_DRIVER_PHOTO","APPROVED","TEST_PERMISSION_USER_001","تأیید آزمایشی","10/31/2026 15:50:39"
-"a59c9c8e-a3fb-455b-9256-d0730daf90d7","4bd260d3-a274-4c6b-8cd1-ccfff345f0dc","FINAL_DRIVER_APPROVAL","APPROVED","TEST_PERMISSION_USER_001","تأیید نهایی آزمایشی","10/31/2026 15:50:43"
-"ca5f1ced-7590-4d68-b87c-940b2af90bbc","4bd260d3-a274-4c6b-8cd1-ccfff345f0dc","VEHICLE_REVIEW","APPROVED","TEST_PERMISSION_USER_001","تأیید آزمایشی وسیله نقلیه","10/31/2026 15:55:40"

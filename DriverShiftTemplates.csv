@@ -1,3 +1,0 @@
-﻿"TemplateID","TemplateName","RegionID","StartTime","EndTime","GraceMinutes","Status","CreatedAt","UpdatedAt"
-"ac148eaf-e924-43e7-a8bf-03039f26a8b3","TEST_MORNING_SHIFT","","8:00","16:00","15","ACTIVE","10/31/2026 16:18:29","10/31/2026 16:18:29"
-"b8115b43-c85f-4e0a-88a6-bbe42846feb8","TEST_OVERLAP_SHIFT","","15:00","23:00","10","ACTIVE","10/31/2026 16:18:30","10/31/2026 16:18:30"

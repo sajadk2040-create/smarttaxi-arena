@@ -1,2 +1,0 @@
-﻿"PolicyID","RegionID","PolicyName","MonthlyRequiredHours","OvertimeAllowed","Status","CreatedAt","UpdatedAt","DailyOvertimeLimitMinutes","MonthlyOvertimeLimitMinutes","OvertimeMultiplier","HourlyBaseRateRial","EffectiveFrom","EffectiveTo","Version","CreatedBy"
-"7e6137e3-ecdc-4b58-97fb-ead977e647f2","TEST_REGION_001","سیاست آزمایشی حقوق رانندگان","176","","ACTIVE","10/31/2026 16:43:11","10/31/2026 16:43:11","120","3600","1.4","1000000","11/1/2026 3:30:00","","1","TEST_PERMISSION_USER_001"

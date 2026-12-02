@@ -1,2 +1,0 @@
-﻿"ExceptionID","DriverID","WorkDate","ExceptionType","StartTime","EndTime","Reason","ApprovalStatus","ReviewedBy","ReviewedAt","CreatedAt","EndDate","RequestedBy","UpdatedAt"
-"53c62994-30f2-4a97-8fe2-fa50ec00b1b9","4b5687f9-af33-4395-93e6-a81ab5ae8cd9","11/3/2026 3:30:00","LEAVE","","","آزمایش درخواست مرخصی","APPROVED","TEST_PERMISSION_USER_001","10/31/2026","10/31/2026 16:22:08","11/3/2026 3:30:00","4b5687f9-af33-4395-93e6-a81ab5ae8cd9","10/31/2026 16:22:09"

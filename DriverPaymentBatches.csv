@@ -1,2 +1,0 @@
-﻿"BatchID","BatchName","RegionID","Year","Month","TotalDrivers","TotalAmountRial","PaidAmountRial","RemainingAmountRial","BatchStatus","CreatedBy","CreatedAt","UpdatedAt"
-"a5c9f297-2ddc-4238-abb0-449d8aff348d","پرداخت اضافه‌کاری 2026/12","TEST_REGION_001","2026","12","1","2100000","2100000","0","PAID","TEST_PERMISSION_USER_001","10/31/2026 22:21:37","10/31/2026 22:21:42"
