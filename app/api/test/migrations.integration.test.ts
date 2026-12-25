@@ -15,6 +15,7 @@ describe.skipIf(!url)('migrations (integration)', () => {
     const testUrl = new URL(url!);
     testUrl.pathname = `/${name}`;
     const pool = new pg.Pool({ connectionString: testUrl.toString() });
+    pool.on('error', () => undefined); // DROP ... WITH (FORCE) may kill idle clients
 
     try {
       const applied = await runMigrations(pool);
@@ -23,14 +24,14 @@ describe.skipIf(!url)('migrations (integration)', () => {
 
       const count = async (sql: string) => Number((await pool.query(sql)).rows[0].n);
       expect(await count('SELECT count(*) AS n FROM roles')).toBe(6);
-      expect(await count('SELECT count(*) AS n FROM permissions')).toBe(25);
+      expect(await count('SELECT count(*) AS n FROM permissions')).toBe(27);
 
       const perRole = async (code: string) =>
         count(
           `SELECT count(*) AS n FROM role_permissions rp JOIN roles r ON r.id = rp.role_id WHERE r.code = '${code}'`,
         );
-      expect(await perRole('SUPER_ADMIN')).toBe(25);
-      expect(await perRole('REGION_MANAGER')).toBe(12);
+      expect(await perRole('SUPER_ADMIN')).toBe(27);
+      expect(await perRole('REGION_MANAGER')).toBe(13);
       expect(await perRole('FINANCE_MANAGER')).toBe(5);
       expect(await perRole('DRIVER')).toBe(2);
 

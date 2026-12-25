@@ -1,0 +1,9 @@
+# s046: the public address of the site (for the link sent to the recipient of a delivery) and the SMS gateway.
+# Used through app/.env (COMPOSE_FILE) after app/tools/configure-public.ps1 has written the values there.
+services:
+  api:
+    environment:
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
+      SMS_PROVIDER: ${SMS_PROVIDER:-}
+      KAVENEGAR_API_KEY: ${KAVENEGAR_API_KEY:-}
+      KAVENEGAR_SENDER: ${KAVENEGAR_SENDER:-}

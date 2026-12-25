@@ -3,6 +3,7 @@ import { runMigrations } from '../../src/migrate.js';
 
 /** Creates a throwaway database from DATABASE_URL, migrates it, and returns a pool plus a drop() cleanup. */
 export async function createTempDb() {
+  process.env.ROUTER_URL = ''; // tests price trips from the distance they send, whatever router this machine has switched on (s033)
   const url = process.env.DATABASE_URL!;
   const admin = new pg.Client({ connectionString: url });
   await admin.connect();
@@ -12,6 +13,7 @@ export async function createTempDb() {
   const u = new URL(url);
   u.pathname = `/${name}`;
   const pool = new pg.Pool({ connectionString: u.toString() });
+  pool.on('error', () => undefined); // DROP ... WITH (FORCE) may kill idle clients
   await runMigrations(pool);
 
   return {

@@ -1,5 +1,7 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState, type FormEvent } from 'react';
 import { createRegion, listRegions, type Region } from './api';
+
+const RegionMapEditor = lazy(() => import('./RegionMapEditor'));
 
 const input =
   'w-full rounded-md border border-ink/20 bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-route';
@@ -11,6 +13,7 @@ export default function RegionsPanel({ canCreate }: { canCreate: boolean }) {
   const [name, setName] = useState('');
   const [color, setColor] = useState('#2563eb');
   const [busy, setBusy] = useState(false);
+  const [editing, setEditing] = useState<Region | null>(null);
 
   const load = useCallback(async () => {
     const res = await listRegions();
@@ -38,6 +41,14 @@ export default function RegionsPanel({ canCreate }: { canCreate: boolean }) {
     setCode('');
     setName('');
     await load();
+  }
+
+  if (editing) {
+    return (
+      <Suspense fallback={<p>در حال بارگذاری نقشه…</p>}>
+        <RegionMapEditor region={editing} onClose={() => setEditing(null)} />
+      </Suspense>
+    );
   }
 
   return (
@@ -87,7 +98,12 @@ export default function RegionsPanel({ canCreate }: { canCreate: boolean }) {
                   </span>
                 </span>
               </span>
-              <span className="text-sm text-ink/60">{r.status === 'ACTIVE' ? 'فعال' : 'غیرفعال'}</span>
+              <span className="flex items-center gap-3 text-sm text-ink/60">
+                {r.status === 'ACTIVE' ? 'فعال' : 'غیرفعال'}
+                <button type="button" onClick={() => setEditing(r)} className="rounded-md border border-ink/20 px-3 py-1 text-ink">
+                  محدوده
+                </button>
+              </span>
             </li>
           ))}
         </ul>

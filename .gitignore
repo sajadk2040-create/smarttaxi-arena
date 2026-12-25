@@ -10,3 +10,8 @@ Thumbs.db
 
 *.csv
 *.xlsx
+
+osrm-data/
+
+smartflow-*.zip
+pmtiles.exe

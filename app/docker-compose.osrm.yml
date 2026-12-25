@@ -1,0 +1,15 @@
+# s033/s039: a self-hosted OSRM router. Not used on its own: app/.env lists it in COMPOSE_FILE after app/osrm/prepare.ps1
+# has built the routing data in ../osrm-data (and set OSRM_DATA there: "fars" for the cropped map, "iran-latest" for the whole country).
+# The API does NOT wait for it (no depends_on): if the router is down, trips fall back as designed in trips/routing.ts.
+services:
+  osrm:
+    image: ghcr.io/project-osrm/osrm-backend:v5.27.1
+    command: osrm-routed --algorithm mld --max-table-size 100 /data/${OSRM_DATA:-iran-latest}.osrm
+    volumes:
+      - ../osrm-data:/data:ro
+    ports:
+      - "127.0.0.1:5050:5000"
+    restart: unless-stopped
+  api:
+    environment:
+      ROUTER_URL: http://osrm:5000

@@ -2,8 +2,16 @@ import { useEffect, useState } from 'react';
 import { getMe, type Me } from './api';
 import AuthPage from './AuthPage';
 import Dashboard from './Dashboard';
+import TrackPage from './TrackPage';
+import { trackToken } from './trackUi';
 
+/** The recipient of a delivery opens a link of the form /t/<secret>: that page needs no login. Everything else is the app. */
 export default function App() {
+  const token = trackToken(window.location.pathname);
+  return token ? <TrackPage token={token} /> : <MainApp />;
+}
+
+function MainApp() {
   const [me, setMe] = useState<Me | null>(null);
   const [loading, setLoading] = useState(true);
 

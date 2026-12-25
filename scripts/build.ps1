@@ -22,11 +22,12 @@ Pop-Location
 
 Push-Location "$app\web"
 Step 'web: install' {
-  npm install react react-dom
+  npm install react react-dom maplibre-gl pmtiles
   if ($LASTEXITCODE -eq 0) {
-    npm install -D vite '@vitejs/plugin-react' tailwindcss '@tailwindcss/vite' typescript '@types/react' '@types/react-dom'
+    npm install -D vite '@vitejs/plugin-react' tailwindcss '@tailwindcss/vite' typescript '@types/react' '@types/react-dom' vitest
   }
 }
+Step 'web: test' { npm test }
 Step 'web: build' { npm run build }
 Pop-Location
 

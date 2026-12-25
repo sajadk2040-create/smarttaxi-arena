@@ -1,11 +1,24 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { logout, type Me } from './api';
 import { roleName } from './roles';
+import DispatchPanel from './DispatchPanel';
+import FinancePanel from './FinancePanel';
+import ReportsPanel from './ReportsPanel';
+import WalletPanel from './WalletPanel';
+import PwaBar from './PwaBar';
+import DriverPanel from './DriverPanel';
+import DriverTripsPanel from './DriverTripsPanel';
+import DriversReviewPanel from './DriversReviewPanel';
+import NotificationBell from './NotificationBell';
+import { pickTab } from './notifyUi';
+import FareEstimatePanel from './FareEstimatePanel';
+import PricingPanel from './PricingPanel';
 import RegionsPanel from './RegionsPanel';
+import TripPanel from './TripPanel';
 import UsersTable from './UsersTable';
 
 type Health = 'loading' | 'ok' | 'degraded' | 'down';
-type Tab = 'home' | 'users' | 'regions';
+type Tab = 'home' | 'wallet' | 'finance' | 'reports' | 'trip' | 'drive' | 'dispatch' | 'users' | 'regions' | 'driver' | 'drivers' | 'fare' | 'pricing';
 
 const modules = [
   { id: 'M0', name: 'هسته و دسترسی' },
@@ -57,11 +70,57 @@ export default function Dashboard({ me, onLoggedOut }: { me: Me; onLoggedOut: ()
   const [tab, setTab] = useState<Tab>('home');
   const canUsers = me.globalPermissions.includes('users.view');
   const canRegions = me.permissions.includes('regions.view');
+  const canDrivers = me.permissions.includes('drivers.view');
+  const canPricing = me.permissions.includes('pricing.view');
+  const canManagePricing = me.globalPermissions.includes('pricing.manage');
   const canCreateRegion = me.globalPermissions.includes('regions.create');
+  const canRequestTrip = me.globalPermissions.includes('self.trips') || me.permissions.includes('self.trips');
+  const isDriver = me.roles.some((r) => r.code === 'DRIVER');
+  const canDispatch = me.permissions.includes('trips.manage');
+  const canFinance = me.globalPermissions.includes('finance.view');
+  const canManageFinance = me.globalPermissions.includes('finance.manage');
+  const canReports = me.permissions.includes('reports.view') || me.globalPermissions.includes('reports.view');
 
   const nav: { id: Tab; label: string }[] = [{ id: 'home', label: 'خانه' }];
+  if (canRequestTrip) nav.push({ id: 'trip', label: 'درخواست سفر' });
+  if (isDriver) nav.push({ id: 'drive', label: 'سفرهای راننده' });
+  if (canDispatch) nav.push({ id: 'dispatch', label: 'ارجاع سفر' });
+  if (canRequestTrip || isDriver) nav.push({ id: 'wallet', label: 'کیف پول' });
+  if (canReports) nav.push({ id: 'reports', label: 'گزارش‌ها' });
+  if (canFinance) nav.push({ id: 'finance', label: 'مالی' });
+  nav.push({ id: 'fare', label: 'برآورد کرایه' });
+  nav.push({ id: 'driver', label: 'رانندگی' });
+  if (canDrivers) nav.push({ id: 'drivers', label: 'رانندگان' });
+  if (canPricing) nav.push({ id: 'pricing', label: 'قیمت‌گذاری' });
   if (canRegions) nav.push({ id: 'regions', label: 'مناطق' });
   if (canUsers) nav.push({ id: 'users', label: 'کاربران' });
+
+  /** Opens the screen a notification is about (from the bell, or from a click on a system notification). */
+  const openKind = (kind: string): boolean => {
+    const t = pickTab(kind, nav.map((n) => n.id));
+    if (!t) return false;
+    setTab(t as Tab);
+    return true;
+  };
+  const openRef = useRef(openKind);
+  openRef.current = openKind;
+  useEffect(() => {
+    // a system notification clicked while the app is closed opens /?open=KIND; while it is open, the worker sends a message
+    const params = new URLSearchParams(window.location.search);
+    const kind = params.get('open');
+    if (kind) {
+      openRef.current(kind);
+      params.delete('open');
+      const rest = params.toString();
+      window.history.replaceState(null, '', window.location.pathname + (rest ? `?${rest}` : '') + window.location.hash);
+    }
+    const onMessage = (e: MessageEvent) => {
+      const d = e.data as { type?: string; kind?: unknown } | null;
+      if (d?.type === 'open' && typeof d.kind === 'string') openRef.current(d.kind);
+    };
+    navigator.serviceWorker?.addEventListener('message', onMessage);
+    return () => navigator.serviceWorker?.removeEventListener('message', onMessage);
+  }, []);
 
   async function doLogout() {
     await logout();
@@ -97,10 +156,15 @@ export default function Dashboard({ me, onLoggedOut }: { me: Me; onLoggedOut: ()
             <p className="font-semibold">{me.user.fullName}</p>
             <p className="text-sm text-ink/60">{me.roles.map((r) => roleName(r.code)).join('، ')}</p>
           </div>
-          <button type="button" onClick={doLogout} className="text-sm text-route underline md:hidden">
-            خروج
-          </button>
+          <div className="flex items-center gap-2">
+            <NotificationBell onOpenKind={openKind} />
+            <button type="button" onClick={doLogout} className="text-sm text-route underline md:hidden">
+              خروج
+            </button>
+          </div>
         </header>
+
+        <PwaBar />
 
         {tab === 'home' && (
           <>
@@ -116,19 +180,29 @@ export default function Dashboard({ me, onLoggedOut }: { me: Me; onLoggedOut: ()
                   <span>
                     {m.id} {m.name}
                   </span>
-                  <span className="text-sm text-ink/60">{m.id === 'M0' || m.id === 'M2' ? 'در حال ساخت' : 'برنامه‌ریزی‌شده'}</span>
+                  <span className="text-sm text-ink/60">{m.id === 'M0' || m.id === 'M1' || m.id === 'M2' || m.id === 'M3' ? 'در حال ساخت' : 'برنامه‌ریزی‌شده'}</span>
                 </li>
               ))}
             </ul>
           </>
         )}
 
+        {tab === 'trip' && canRequestTrip && <TripPanel />}
+        {tab === 'drive' && isDriver && <DriverTripsPanel />}
+        {tab === 'dispatch' && canDispatch && <DispatchPanel />}
+        {tab === 'wallet' && (canRequestTrip || isDriver) && <WalletPanel />}
+        {tab === 'reports' && canReports && <ReportsPanel />}
+        {tab === 'finance' && canFinance && <FinancePanel canManage={canManageFinance} />}
+        {tab === 'fare' && <FareEstimatePanel />}
+        {tab === 'driver' && <DriverPanel />}
+        {tab === 'pricing' && canPricing && <PricingPanel canManage={canManagePricing} />}
+        {tab === 'drivers' && canDrivers && <DriversReviewPanel />}
         {tab === 'regions' && canRegions && <RegionsPanel canCreate={canCreateRegion} />}
         {tab === 'users' && canUsers && <UsersTable />}
       </main>
 
-      <nav className="fixed inset-x-0 bottom-0 flex border-t border-ink/10 bg-white md:hidden">
-        {nav.map((n) => navButton(n, 'flex-1 py-3 text-center text-sm'))}
+      <nav className="fixed inset-x-0 bottom-0 flex overflow-x-auto border-t border-ink/10 bg-white md:hidden">
+        {nav.map((n) => navButton(n, 'min-w-fit flex-1 whitespace-nowrap px-3 py-3 text-center text-sm'))}
       </nav>
     </div>
   );
